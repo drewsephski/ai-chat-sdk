@@ -129,3 +129,84 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Enhanced Toast Styles */
+@layer components {
+  .aui-toast {
+    @apply shadow-lg backdrop-blur-xl;
+    animation: toast-slide-in 0.3s ease-out;
+  }
+
+  .aui-toast[data-sonner-toast][data-theme="light"] {
+    @apply bg-white border-border/50;
+  }
+
+  .aui-toast[data-sonner-toast][data-theme="dark"] {
+    @apply bg-gray-900 border-border/50;
+  }
+
+  .aui-toast .sonner-toast-content {
+    @apply flex items-start gap-3;
+  }
+
+  .aui-toast .sonner-toast-title {
+    @apply font-medium text-sm;
+  }
+
+  .aui-toast .sonner-toast-description {
+    @apply text-xs text-muted-foreground mt-1;
+  }
+
+  .aui-toast .sonner-toast-close-button {
+    @apply hover:bg-muted/50 transition-colors;
+  }
+
+  /* Toast entrance animation */
+  @keyframes toast-slide-in {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Toast exit animation */
+  @keyframes toast-slide-out {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  /* Success toast icon color */
+  .aui-toast[data-type="success"] .sonner-toast-icon {
+    @apply text-green-600 dark:text-green-400;
+  }
+
+  /* Error toast icon color */
+  .aui-toast[data-type="error"] .sonner-toast-icon {
+    @apply text-red-600 dark:text-red-400;
+  }
+
+  /* Warning toast icon color */
+  .aui-toast[data-type="warning"] .sonner-toast-icon {
+    @apply text-yellow-600 dark:text-yellow-400;
+  }
+
+  /* Info toast icon color */
+  .aui-toast[data-type="info"] .sonner-toast-icon {
+    @apply text-blue-600 dark:text-blue-400;
+  }
+
+  /* Loading toast spinner */
+  .aui-toast[data-type="loading"] .sonner-toast-icon {
+    @apply animate-spin;
+  }
+}

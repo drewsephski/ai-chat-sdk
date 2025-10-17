@@ -1,0 +1,156 @@
+[
+  {
+    "modelId": "openrouter/optimus-alpha",
+    "responseTime": 2.6269999998621643,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760717249061
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 2.2120000002905726,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760717353281
+  },
+  {
+    "modelId": "google/gemini-2.5-pro-exp-03-25:free",
+    "responseTime": 5.594000000040978,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760717448036
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 2.304917000234127,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760717488516
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 3.8530000001192093,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760717766922
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 3.2528749997727573,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760717791534
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 2.4091669996269047,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760717808798
+  },
+  {
+    "modelId": "google/gemini-2.5-pro-exp-03-25:free",
+    "responseTime": 473.5584999999992,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760722012437
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 16662.364083999993,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760722028614
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 11907.331167000346,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727832831
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 6716.046833000146,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727884137
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 5087.671291999519,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727897961
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 5342.161042000167,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727909167
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 4399.99450000003,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727921856
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 4665.09983399976,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727937082
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 2901.4815830001608,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727948538
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 4550.815082999878,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727961537
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 3665.6479589994997,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727970134
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 3495.9656659998,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727977961
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 2849.0569169996306,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760727985362
+  },
+  {
+    "modelId": "qwen/qwen2.5-vl-3b-instruct:free",
+    "responseTime": 327.4416669998318,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760728030461
+  },
+  {
+    "modelId": "meta-llama/llama-4-maverick:free",
+    "responseTime": 9033.016582999378,
+    "messageLength": 0,
+    "success": true,
+    "timestamp": 1760729098254
+  }
+]

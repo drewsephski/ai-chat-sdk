@@ -1,0 +1,49 @@
+# Model Comparison Feature for Assistant UI
+
+## Overview
+Implement a side-by-side model comparison feature that allows users to compare responses from two different AI models simultaneously using the same prompt. Replace all paid models with free alternatives from OpenRouter to create a completely free model comparison platform.
+
+## Current State
+- Project uses OpenRouter with mix of free and paid models
+- Single model selection via dropdown in thread interface
+- Basic chat interface with thread management
+
+## Requirements
+
+### 1. Replace Paid Models with Free Models
+- Remove all paid models from the model configuration
+- Add comprehensive list of free models available on OpenRouter
+- Ensure all selected models are completely free to use
+
+### 2. Side-by-Side Comparison Interface
+- Add toggle button in header to enable/disable comparison mode
+- When enabled, show two parallel chat interfaces side by side
+- Each side can have different model selection
+- Both models receive the same user prompt simultaneously
+- Responses appear side by side for easy comparison
+
+### 3. UI/UX Enhancements
+- Header toggle button for "Compare Models" mode
+- Split-screen layout when comparison mode is active
+- Independent model selectors for each side
+- Synchronized scrolling between both sides
+- Clear visual separation between the two model responses
+
+### 4. Technical Implementation
+- Update model configuration with only free models
+- Modify API to handle dual model requests when in comparison mode
+- Update state management to handle comparison mode toggle
+- Ensure responsive design works on different screen sizes
+
+## Free Models to Include
+Research and include popular free models from OpenRouter such as:
+- GLM-4.5 Air (z-ai/glm-4.5-air:free)
+- Various free tiers of popular models
+- Open source models available for free
+
+## Success Criteria
+- Users can toggle between single model and dual model comparison modes
+- All models in the platform are completely free
+- Side-by-side responses are clearly differentiated
+- Interface remains responsive and user-friendly
+- No API keys or payments required for full functionality
