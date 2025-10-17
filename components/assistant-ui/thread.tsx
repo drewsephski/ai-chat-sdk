@@ -8,6 +8,7 @@ import {
   PencilIcon,
   RefreshCwIcon,
   Square,
+  SparklesIcon,
 } from "lucide-react";
 
 import {
@@ -20,8 +21,8 @@ import {
 } from "@assistant-ui/react";
 
 import type { FC } from "react";
-import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
-import * as m from "motion/react-m";
+import { motion as m, LazyMotion, MotionConfig, domAnimation } from "motion/react";
+import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { MarkdownText } from "@/components/assistant-ui/markdown-text";
@@ -32,10 +33,172 @@ import {
   ComposerAttachments,
   UserMessageAttachments,
 } from "@/components/assistant-ui/attachment";
+import { ModelSelector, type ModelId } from "@/components/assistant-ui/model-selector";
+import { LoadingSpinner } from "@/components/assistant-ui/loading-spinner";
+import { useToast } from "@/components/ui/toast-provider";
+import { useTiming } from "@/lib/timing-context";
 
 import { cn } from "@/lib/utils";
 
-export const Thread: FC = () => {
+interface ThreadProps {
+  selectedModel?: ModelId;
+  onModelChange?: (model: ModelId) => void;
+  comparisonMode?: boolean;
+  secondModel?: ModelId;
+  onSecondModelChange?: (model: ModelId) => void;
+}
+
+export const Thread: FC<ThreadProps> = ({
+  selectedModel,
+  onModelChange,
+  comparisonMode = false,
+  secondModel,
+  onSecondModelChange,
+}) => {
+  const { startTiming, stopTiming } = useTiming();
+
+  useEffect(() => {
+    // Use DOM-based approach to detect send button clicks and response completion
+    const handleSendClick = () => {
+      startTiming();
+    };
+
+    const handleResponseComplete = () => {
+      // Small delay to ensure the response is fully loaded
+      setTimeout(() => {
+        stopTiming();
+      }, 500);
+    };
+
+    // Listen for send button clicks
+    const sendButtons = document.querySelectorAll('[data-testid="composer-send"], .aui-composer-send');
+    sendButtons.forEach(button => {
+      button.addEventListener('click', handleSendClick);
+    });
+
+    // Listen for when the loading state changes (assistant stops running)
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'childList' || mutation.type === 'attributes') {
+          const loadingElements = document.querySelectorAll('.aui-assistant-loading, [data-running="true"]');
+          if (loadingElements.length === 0) {
+            handleResponseComplete();
+          }
+        }
+      });
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-running', 'class']
+    });
+
+    return () => {
+      sendButtons.forEach(button => {
+        button.removeEventListener('click', handleSendClick);
+      });
+      observer.disconnect();
+    };
+  }, [startTiming, stopTiming]);
+
+  if (comparisonMode && secondModel) {
+    return (
+      <LazyMotion features={domAnimation}>
+        <MotionConfig reducedMotion="user">
+          <div className="flex h-full">
+            {/* Left Panel */}
+            <div className="flex-1 border-r">
+              <div className="border-b p-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-semibold text-sm">Model 1</h3>
+                  <ModelSelector
+                    selectedModel={selectedModel || "meta-llama/llama-4-maverick:free"}
+                    onModelChange={onModelChange || (() => {})}
+                    disabled={false}
+                  />
+                </div>
+              </div>
+              <ThreadPrimitive.Root
+                className="aui-root aui-thread-root @container flex h-full flex-col bg-background"
+                style={{
+                  ["--thread-max-width" as string]: "44rem",
+                }}
+              >
+                <ThreadPrimitive.Viewport className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-auto overflow-y-scroll px-4">
+                  <ThreadPrimitive.If empty>
+                    <ThreadWelcome />
+                  </ThreadPrimitive.If>
+
+                  <ThreadPrimitive.Messages
+                    components={{
+                      UserMessage,
+                      EditComposer,
+                      AssistantMessage,
+                    }}
+                  />
+
+                  <ThreadPrimitive.If empty={false}>
+                    <div className="aui-thread-viewport-spacer min-h-8 grow" />
+                  </ThreadPrimitive.If>
+
+                  <Composer
+                    selectedModel={selectedModel}
+                    onModelChange={onModelChange}
+                  />
+                </ThreadPrimitive.Viewport>
+              </ThreadPrimitive.Root>
+            </div>
+
+            {/* Right Panel */}
+            <div className="flex-1">
+              <div className="border-b p-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-semibold text-sm">Model 2</h3>
+                  <ModelSelector
+                    selectedModel={secondModel || "google/gemini-2.5-pro-exp-03-25:free"}
+                    onModelChange={onSecondModelChange || (() => {})}
+                    disabled={false}
+                  />
+                </div>
+              </div>
+              <ThreadPrimitive.Root
+                className="aui-root aui-thread-root @container flex h-full flex-col bg-background"
+                style={{
+                  ["--thread-max-width" as string]: "44rem",
+                }}
+              >
+                <ThreadPrimitive.Viewport className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-auto overflow-y-scroll px-4">
+                  <ThreadPrimitive.If empty>
+                    <ThreadWelcome />
+                  </ThreadPrimitive.If>
+
+                  <ThreadPrimitive.Messages
+                    components={{
+                      UserMessage,
+                      EditComposer,
+                      AssistantMessage,
+                    }}
+                  />
+
+                  <ThreadPrimitive.If empty={false}>
+                    <div className="aui-thread-viewport-spacer min-h-8 grow" />
+                  </ThreadPrimitive.If>
+
+                  <Composer
+                    selectedModel={secondModel}
+                    onModelChange={onSecondModelChange}
+                  />
+                </ThreadPrimitive.Viewport>
+              </ThreadPrimitive.Root>
+            </div>
+          </div>
+        </MotionConfig>
+      </LazyMotion>
+    );
+  }
+
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
@@ -62,7 +225,10 @@ export const Thread: FC = () => {
               <div className="aui-thread-viewport-spacer min-h-8 grow" />
             </ThreadPrimitive.If>
 
-            <Composer />
+            <Composer
+              selectedModel={selectedModel}
+              onModelChange={onModelChange}
+            />
           </ThreadPrimitive.Viewport>
         </ThreadPrimitive.Root>
       </MotionConfig>
@@ -170,7 +336,10 @@ const ThreadSuggestions: FC = () => {
   );
 };
 
-const Composer: FC = () => {
+const Composer: FC<{
+  selectedModel?: ModelId;
+  onModelChange?: (model: ModelId) => void;
+}> = ({ selectedModel, onModelChange }) => {
   return (
     <div className="aui-composer-wrapper sticky bottom-0 mx-auto flex w-full max-w-[var(--thread-max-width)] flex-col gap-4 overflow-visible rounded-t-3xl bg-background pb-4 md:pb-6">
       <ThreadScrollToBottom />
@@ -183,16 +352,31 @@ const Composer: FC = () => {
           autoFocus
           aria-label="Message input"
         />
-        <ComposerAction />
+        <ComposerAction
+          selectedModel={selectedModel}
+          onModelChange={onModelChange}
+        />
       </ComposerPrimitive.Root>
     </div>
   );
 };
 
-const ComposerAction: FC = () => {
+const ComposerAction: FC<{
+  selectedModel?: ModelId;
+  onModelChange?: (model: ModelId) => void;
+}> = ({ selectedModel, onModelChange }) => {
+  const toast = useToast();
+
   return (
     <div className="aui-composer-action-wrapper relative mx-1 mt-2 mb-2 flex items-center justify-between">
-      <ComposerAddAttachment />
+      <div className="flex items-center gap-2">
+        {selectedModel && onModelChange && (
+          <ModelSelector
+            selectedModel={selectedModel}
+            onModelChange={onModelChange}
+          />
+        )}
+      </div>
 
       <ThreadPrimitive.If running={false}>
         <ComposerPrimitive.Send asChild>
@@ -204,6 +388,12 @@ const ComposerAction: FC = () => {
             size="icon"
             className="aui-composer-send size-[34px] rounded-full p-1"
             aria-label="Send message"
+            onClick={() => {
+              toast.info('Sending message...', {
+                description: 'Your message is being sent to the AI assistant.',
+                duration: 1500,
+              });
+            }}
           >
             <ArrowUpIcon className="aui-composer-send-icon size-5" />
           </TooltipIconButton>
@@ -218,6 +408,12 @@ const ComposerAction: FC = () => {
             size="icon"
             className="aui-composer-cancel size-[34px] rounded-full border border-muted-foreground/60 hover:bg-primary/75 dark:border-muted-foreground/90"
             aria-label="Stop generating"
+            onClick={() => {
+              toast.warning('Generation stopped', {
+                description: 'The AI response generation has been cancelled.',
+                duration: 2000,
+              });
+            }}
           >
             <Square className="aui-composer-cancel-icon size-3.5 fill-white dark:fill-black" />
           </Button>
@@ -245,6 +441,15 @@ const AssistantMessage: FC = () => {
         data-role="assistant"
       >
         <div className="aui-assistant-message-content mx-2 leading-7 break-words text-foreground">
+          <ThreadPrimitive.If running>
+            <div className="aui-assistant-loading flex items-center gap-3 py-2">
+              <LoadingSpinner size="sm" />
+              <span className="text-sm text-muted-foreground animate-pulse">
+                AI is thinking...
+              </span>
+            </div>
+          </ThreadPrimitive.If>
+
           <MessagePrimitive.Parts
             components={{
               Text: MarkdownText,
@@ -264,6 +469,8 @@ const AssistantMessage: FC = () => {
 };
 
 const AssistantActionBar: FC = () => {
+  const toast = useToast();
+
   return (
     <ActionBarPrimitive.Root
       hideWhenRunning
@@ -272,7 +479,15 @@ const AssistantActionBar: FC = () => {
       className="aui-assistant-action-bar-root col-start-3 row-start-2 -ml-1 flex gap-1 text-muted-foreground data-floating:absolute data-floating:rounded-md data-floating:border data-floating:bg-background data-floating:p-1 data-floating:shadow-sm"
     >
       <ActionBarPrimitive.Copy asChild>
-        <TooltipIconButton tooltip="Copy">
+        <TooltipIconButton
+          tooltip="Copy message"
+          onClick={() => {
+            toast.success('Message copied to clipboard!', {
+              description: 'The assistant message has been copied successfully.',
+              duration: 2000,
+            });
+          }}
+        >
           <MessagePrimitive.If copied>
             <CheckIcon />
           </MessagePrimitive.If>
@@ -282,7 +497,15 @@ const AssistantActionBar: FC = () => {
         </TooltipIconButton>
       </ActionBarPrimitive.Copy>
       <ActionBarPrimitive.Reload asChild>
-        <TooltipIconButton tooltip="Refresh">
+        <TooltipIconButton
+          tooltip="Refresh response"
+          onClick={() => {
+            toast.info('Refreshing response...', {
+              description: 'Generating a new response for this message.',
+              duration: 2000,
+            });
+          }}
+        >
           <RefreshCwIcon />
         </TooltipIconButton>
       </ActionBarPrimitive.Reload>
@@ -315,6 +538,8 @@ const UserMessage: FC = () => {
 };
 
 const UserActionBar: FC = () => {
+  const toast = useToast();
+
   return (
     <ActionBarPrimitive.Root
       hideWhenRunning
@@ -322,7 +547,16 @@ const UserActionBar: FC = () => {
       className="aui-user-action-bar-root flex flex-col items-end"
     >
       <ActionBarPrimitive.Edit asChild>
-        <TooltipIconButton tooltip="Edit" className="aui-user-action-edit p-4">
+        <TooltipIconButton
+          tooltip="Edit message"
+          className="aui-user-action-edit p-4"
+          onClick={() => {
+            toast.info('Editing message...', {
+              description: 'You can now edit your message.',
+              duration: 2000,
+            });
+          }}
+        >
           <PencilIcon />
         </TooltipIconButton>
       </ActionBarPrimitive.Edit>
@@ -360,6 +594,8 @@ const BranchPicker: FC<BranchPickerPrimitive.Root.Props> = ({
   className,
   ...rest
 }) => {
+  const toast = useToast();
+
   return (
     <BranchPickerPrimitive.Root
       hideWhenSingleBranch
@@ -370,7 +606,15 @@ const BranchPicker: FC<BranchPickerPrimitive.Root.Props> = ({
       {...rest}
     >
       <BranchPickerPrimitive.Previous asChild>
-        <TooltipIconButton tooltip="Previous">
+        <TooltipIconButton
+          tooltip="Previous branch"
+          onClick={() => {
+            toast.info('Switched to previous branch', {
+              description: 'Viewing previous conversation branch.',
+              duration: 1500,
+            });
+          }}
+        >
           <ChevronLeftIcon />
         </TooltipIconButton>
       </BranchPickerPrimitive.Previous>
@@ -378,7 +622,15 @@ const BranchPicker: FC<BranchPickerPrimitive.Root.Props> = ({
         <BranchPickerPrimitive.Number /> / <BranchPickerPrimitive.Count />
       </span>
       <BranchPickerPrimitive.Next asChild>
-        <TooltipIconButton tooltip="Next">
+        <TooltipIconButton
+          tooltip="Next branch"
+          onClick={() => {
+            toast.info('Switched to next branch', {
+              description: 'Viewing next conversation branch.',
+              duration: 1500,
+            });
+          }}
+        >
           <ChevronRightIcon />
         </TooltipIconButton>
       </BranchPickerPrimitive.Next>

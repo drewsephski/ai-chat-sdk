@@ -29,6 +29,7 @@ export const TooltipIconButton = forwardRef<
           {...rest}
           className={cn("aui-button-icon size-6 p-1", className)}
           ref={ref}
+          suppressHydrationWarning
         >
           <Slottable>{children}</Slottable>
           <span className="aui-sr-only sr-only">{tooltip}</span>
