@@ -1,13 +1,22 @@
 import React, { createContext, useContext } from 'react';
 import { toast as sonnerToast, Toaster } from 'sonner';
 
+interface ToastOptions {
+  duration?: number;
+  description?: string;
+  action?: {
+    label: string;
+    onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  };
+}
+
 interface ToastMethods {
-  success: (message: string, options?: any) => string | number;
-  error: (message: string, options?: any) => string | number;
-  info: (message: string, options?: any) => string | number;
-  warning: (message: string, options?: any) => string | number;
-  loading: (message: string, options?: any) => string | number;
-  promise: (promise: Promise<any>, options: { loading: string; success: string; error: string }) => any;
+  success: (message: string, options?: ToastOptions) => string | number;
+  error: (message: string, options?: ToastOptions) => string | number;
+  info: (message: string, options?: ToastOptions) => string | number;
+  warning: (message: string, options?: ToastOptions) => string | number;
+  loading: (message: string, options?: ToastOptions) => string | number;
+  promise: (promise: Promise<unknown>, options: { loading: string; success: string; error: string }) => Promise<unknown>;
   dismiss: (toastId?: string | number) => void;
 }
 
@@ -47,18 +56,18 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
   gap = 14,
 }) => {
   const toast: ToastMethods = {
-    success: (message: string, options?: any) => sonnerToast.success(message, { duration, ...options }),
-    error: (message: string, options?: any) => sonnerToast.error(message, { duration, ...options }),
-    info: (message: string, options?: any) => sonnerToast.info(message, { duration, ...options }),
-    warning: (message: string, options?: any) => sonnerToast.warning(message, { duration, ...options }),
-    loading: (message: string, options?: any) => sonnerToast.loading(message, { duration, ...options }),
-    promise: (promise: Promise<any>, options: { loading: string; success: string; error: string }) => {
+    success: (message: string, options?: ToastOptions) => sonnerToast.success(message, { duration, ...options }),
+    error: (message: string, options?: ToastOptions) => sonnerToast.error(message, { duration, ...options }),
+    info: (message: string, options?: ToastOptions) => sonnerToast.info(message, { duration, ...options }),
+    warning: (message: string, options?: ToastOptions) => sonnerToast.warning(message, { duration, ...options }),
+    loading: (message: string, options?: ToastOptions) => sonnerToast.loading(message, { duration, ...options }),
+    promise: (promise: Promise<unknown>, options: { loading: string; success: string; error: string }) => {
       return sonnerToast.promise(promise, {
         loading: options.loading,
         success: options.success,
         error: options.error,
         duration,
-      });
+      }) as unknown as Promise<unknown>;
     },
     dismiss: (toastId?: string | number) => sonnerToast.dismiss(toastId),
   };

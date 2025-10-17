@@ -19,12 +19,11 @@ import { Separator } from "@/components/ui/separator";
 import {
   Breadcrumb,
   BreadcrumbItem,
-  BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { useModelSelection, type ModelId } from "@/components/assistant-ui/model-selector";
+import { useModelSelection } from "@/components/assistant-ui/model-selector";
 import { ThreadProvider } from "@/lib/thread-context";
 import { ToastProvider } from "@/components/ui/toast-provider";
 import { ResponseTimeDisplay } from "@/components/assistant-ui/response-time-display";

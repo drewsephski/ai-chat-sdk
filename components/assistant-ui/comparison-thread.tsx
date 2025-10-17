@@ -1,18 +1,17 @@
-"use client";
-
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { Thread } from "@/components/assistant-ui/thread";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
 import { Send, Eye, EyeOff } from "lucide-react";
+import { useChatRuntime } from "@assistant-ui/react-ai-sdk";
+import { ModelId } from "@/components/assistant-ui/model-selector";
 
 interface ComparisonThreadProps {
-  selectedModel: string;
-  secondModel: string;
-  runtime1: any;
-  runtime2: any;
+  selectedModel: ModelId;
+  secondModel: ModelId;
+  runtime1: ReturnType<typeof useChatRuntime>;
+  runtime2: ReturnType<typeof useChatRuntime>;
 }
 
 export const ComparisonThread = ({
@@ -45,7 +44,7 @@ export const ComparisonThread = ({
     }
   };
 
-  const sendMessageToRuntime = async (runtime: any, message: string, model: string) => {
+  const sendMessageToRuntime = async (runtime: ReturnType<typeof useChatRuntime>, message: string, model: string) => {
     try {
       // This would need to be implemented based on how the runtime accepts messages
       // For now, we'll simulate it
@@ -91,7 +90,7 @@ export const ComparisonThread = ({
         {showModel1 && (
           <div className="flex-1 border-r">
             <Thread
-              selectedModel={selectedModel as any}
+              selectedModel={selectedModel}
               onModelChange={() => {}}
             />
           </div>
@@ -101,7 +100,7 @@ export const ComparisonThread = ({
         {showModel2 && (
           <div className="flex-1">
             <Thread
-              selectedModel={secondModel as any}
+              selectedModel={secondModel}
               onModelChange={() => {}}
             />
           </div>

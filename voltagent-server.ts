@@ -61,13 +61,20 @@ console.log("   • IDE-native integration support");
 
 // Start the server if this file is run directly
 if (require.main === module) {
-  voltAgent.server?.listen(3141, () => {
-    console.log("🎯 VoltAgent MCP Server running on port 3141");
-    console.log("✅ All agents, tools, and MCP endpoints are operational");
-  }).catch((error: Error) => {
-    console.error("❌ Failed to start VoltAgent server:", error);
+  // Access the Hono server instance from the VoltAgent configuration
+  const honoServerInstance = (voltAgent as any).server;
+  if (honoServerInstance && honoServerInstance.listen) {
+    honoServerInstance.listen(3141, () => {
+      console.log("🎯 VoltAgent MCP Server running on port 3141");
+      console.log("✅ All agents, tools, and MCP endpoints are operational");
+    }).catch((error: Error) => {
+      console.error("❌ Failed to start VoltAgent server:", error);
+      process.exit(1);
+    });
+  } else {
+    console.error("❌ Server not available or doesn't have listen method");
     process.exit(1);
-  });
+  }
 }
 
 

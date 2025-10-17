@@ -37,7 +37,7 @@ class ResponseTimeTracker {
       const data = await fs.readFile(this.persistPath, 'utf-8');
       const persistedEntries = JSON.parse(data) as ResponseTimeEntry[];
       this.entries = persistedEntries.slice(-this.maxEntries); // Keep only recent entries
-    } catch (error) {
+    } catch {
       // File doesn't exist or is invalid, start fresh
       console.log('No existing response time data found, starting fresh');
     }
@@ -49,8 +49,8 @@ class ResponseTimeTracker {
     try {
       const dataToSave = this.entries.slice(-this.maxEntries);
       await fs.writeFile(this.persistPath, JSON.stringify(dataToSave, null, 2));
-    } catch (error) {
-      console.error('Failed to save response times to file:', error);
+    } catch {
+      console.error('Failed to save response times to file');
     }
   }
 

@@ -49,7 +49,21 @@ export const readFileTool = createTool({
       const content = await fs.readFile(fullPath, 'utf-8');
       const stats = await fs.stat(fullPath);
 
-      const result: any = {
+      const result: {
+        filePath: string;
+        content: string;
+        size: number;
+        lastModified: Date;
+        success: boolean;
+        analysis?: {
+          lineCount: number;
+          wordCount: number;
+          characterCount: number;
+          isEmpty: boolean;
+          hasCode: boolean;
+          hasMarkdown: boolean;
+        };
+      } = {
         filePath,
         content,
         size: stats.size,
@@ -204,8 +218,16 @@ export const listDirectoryTool = createTool({
 });
 
 // Helper function for recursive directory listing
-async function listRecursive(dirPath: string, fileTypes?: string[]): Promise<any[]> {
-  const entries: any[] = [];
+async function listRecursive(dirPath: string, fileTypes?: string[]): Promise<{
+  name: string;
+  path: string;
+  type: string;
+}[]> {
+  const entries: {
+    name: string;
+    path: string;
+    type: string;
+  }[] = [];
 
   try {
     const items = await fs.readdir(dirPath, { withFileTypes: true });
@@ -251,10 +273,9 @@ export const searchInFilesTool = createTool({
   description: "Search for text patterns within files in the project",
   parameters: z.object({
     query: z.string().describe("Text pattern to search for (supports regex)"),
-    fileTypes: z.array(z.string()).optional().describe("File extensions to search in"),
     caseSensitive: z.boolean().optional().default(false).describe("Whether search should be case-sensitive"),
   }),
-  execute: async ({ query, fileTypes, caseSensitive = false }) => {
+  execute: async ({ query, caseSensitive = false }) => {
     try {
       console.log(`Searching for "${query}" in project files`);
 
@@ -268,7 +289,12 @@ export const searchInFilesTool = createTool({
         "README.md"
       ];
 
-      const results: any[] = [];
+      const results: {
+        file: string;
+        line: number;
+        content: string;
+        match: string;
+      }[] = [];
 
       for (const file of searchFiles) {
         try {

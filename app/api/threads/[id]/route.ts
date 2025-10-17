@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { ThreadStorage, ThreadData } from '@/lib/thread-storage';
+import { ThreadStorage } from '@/lib/thread-storage';
 
 // GET /api/threads/[id] - Get a specific thread
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const params = await context.params;
     const { id } = params;
     const threads = ThreadStorage.getAllThreads();
     const thread = threads.find(t => t.id === id);
@@ -31,9 +32,10 @@ export async function GET(
 // PUT /api/threads/[id] - Update a thread
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const params = await context.params;
     const { id } = params;
     const threads = ThreadStorage.getAllThreads();
     const threadIndex = threads.findIndex(t => t.id === id);
@@ -67,9 +69,10 @@ export async function PUT(
 // DELETE /api/threads/[id] - Delete a thread
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const params = await context.params;
     const { id } = params;
 
     // Check if thread exists

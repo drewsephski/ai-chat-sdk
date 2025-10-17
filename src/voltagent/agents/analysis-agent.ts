@@ -1,4 +1,4 @@
-import { Agent, createTool, VoltAgent } from "@voltagent/core";
+import { Agent, createTool } from "@voltagent/core";
 import { openai } from "@ai-sdk/openai";
 import { z } from "zod";
 
@@ -21,7 +21,7 @@ const analyzeDataTool = createTool({
   name: "analyze_data",
   description: "Analyze structured data to identify patterns, trends, and insights",
   parameters: z.object({
-    data: z.array(z.record(z.any())).describe("Array of data objects to analyze"),
+    data: z.array(z.record(z.string(), z.any())).describe("Array of data objects to analyze"),
     analysisType: z.enum(["patterns", "trends", "correlations", "anomalies", "summary"])
       .describe("Type of analysis to perform"),
     groupBy: z.string().optional().describe("Field to group analysis by"),

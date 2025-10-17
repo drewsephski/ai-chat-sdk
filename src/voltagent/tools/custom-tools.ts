@@ -128,7 +128,7 @@ export const analyzeProjectStructureTool = createTool({
       const result = analysis[analysisType as keyof typeof analysis] || analysis.overview;
 
       if (includeRecommendations && analysisType === "architecture") {
-        (result as any).recommendations = [
+        (result as { recommendations?: string[] }).recommendations = [
           "Consider adding integration tests for critical user flows",
           "Implement comprehensive error monitoring",
           "Add API rate limiting for production deployment",
@@ -206,7 +206,7 @@ export const generateDocumentationTool = createTool({
       const doc = documentation[target as keyof typeof documentation] || documentation.component;
 
       if (includeExamples && detailLevel !== "brief") {
-        (doc as any).examples = [
+        (doc as { examples?: string[] }).examples = [
           "Example 1: Basic usage scenario",
           "Example 2: Advanced configuration",
           "Example 3: Integration with other components"

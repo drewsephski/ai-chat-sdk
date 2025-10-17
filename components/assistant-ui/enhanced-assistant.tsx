@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AssistantRuntimeProvider } from "@assistant-ui/react";
 import {
   useChatRuntime,
   AssistantChatTransport,
 } from "@assistant-ui/react-ai-sdk";
 import { Thread } from "@/components/assistant-ui/thread";
-import { ComparisonThread } from "@/components/assistant-ui/comparison-thread";
 import {
   SidebarInset,
   SidebarProvider,
@@ -20,12 +19,11 @@ import { Separator } from "@/components/ui/separator";
 import {
   Breadcrumb,
   BreadcrumbItem,
-  BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { useModelSelection, type ModelId } from "@/components/assistant-ui/model-selector";
+import { useModelSelection } from "@/components/assistant-ui/model-selector";
 import { ThreadProvider } from "@/lib/thread-context";
 import { ToastProvider } from "@/components/ui/toast-provider";
 import { ResponseTimeDisplay } from "@/components/assistant-ui/response-time-display";

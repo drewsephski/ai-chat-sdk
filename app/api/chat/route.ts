@@ -53,12 +53,12 @@ export async function POST(req: Request) {
 
         const messageLength = messages.reduce((total, msg) => {
           let messageContentLength = 0;
-          const content = (msg as any).content; // Safely access content
+          const content = (msg as { content?: string | Array<{ type: string; text?: string }> }).content;
           if (typeof content === 'string') {
             messageContentLength = content.length;
           } else if (Array.isArray(content)) {
-            messageContentLength = content.reduce((len: number, part: any) => {
-              if (part.type === 'text') {
+            messageContentLength = content.reduce((len: number, part: { type: string; text?: string }) => {
+              if (part.type === 'text' && part.text) {
                 return len + part.text.length;
               }
               return len;
@@ -92,12 +92,12 @@ export async function POST(req: Request) {
     const responseTime = finalEndTime - initialStartTime; // Use initialStartTime
     const messageLength = messages.reduce((total, msg) => {
       let messageContentLength = 0;
-      const content = (msg as any).content; // Safely access content
+      const content = (msg as { content?: string | Array<{ type: string; text?: string }> }).content;
       if (typeof content === 'string') {
         messageContentLength = content.length;
       } else if (Array.isArray(content)) {
-        messageContentLength = content.reduce((len: number, part: any) => {
-          if (part.type === 'text') {
+        messageContentLength = content.reduce((len: number, part: { type: string; text?: string }) => {
+          if (part.type === 'text' && part.text) {
             return len + part.text.length;
           }
           return len;

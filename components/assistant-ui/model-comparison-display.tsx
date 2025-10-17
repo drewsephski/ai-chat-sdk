@@ -3,8 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { RefreshCw, TrendingUp, Clock, CheckCircle, XCircle } from 'lucide-react';
+import { RefreshCw, TrendingUp, Clock, CheckCircle } from 'lucide-react';
 
 interface ModelStats {
   modelId: string;
@@ -15,9 +14,17 @@ interface ModelStats {
   successRate: number;
 }
 
+interface TimingEntry {
+  modelId: string;
+  responseTime: number;
+  messageLength: number;
+  success: boolean;
+  timestamp?: string;
+}
+
 interface TimingData {
   stats: ModelStats[];
-  recentEntries: any[];
+  recentEntries: TimingEntry[];
   timeRangeMinutes: number;
   totalEntries: number;
   generatedAt: string;
@@ -53,7 +60,7 @@ export function ModelComparisonDisplay() {
     // Auto-refresh every 30 seconds
     const interval = setInterval(fetchTimingData, 30000);
     return () => clearInterval(interval);
-  }, [timeRange]);
+  }, [timeRange, fetchTimingData]);
 
   const formatModelName = (modelId: string) => {
     return modelId.split(':')[0].replace(/[-/]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());

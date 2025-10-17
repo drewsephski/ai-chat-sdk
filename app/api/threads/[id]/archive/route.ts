@@ -4,9 +4,10 @@ import { ThreadStorage } from '@/lib/thread-storage';
 // POST /api/threads/[id]/archive - Archive a thread
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const params = await context.params;
     const { id } = params;
 
     // Check if thread exists

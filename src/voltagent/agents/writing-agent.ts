@@ -1,4 +1,4 @@
-import { Agent, createTool, VoltAgent } from "@voltagent/core";
+import { Agent, createTool } from "@voltagent/core";
 import { openai } from "@ai-sdk/openai";
 import { z } from "zod";
 
@@ -75,11 +75,8 @@ const editContentTool = createTool({
     improvements: z.array(z.enum([
       "clarity", "grammar", "engagement", "structure", "tone", "length"
     ])).describe("Specific improvements to make"),
-    targetLength: z.enum(["shorter", "longer", "same"])
-      .optional().default("same")
-      .describe("Adjust content length"),
   }),
-  execute: async ({ content, improvements, targetLength }) => {
+  execute: async ({ content, improvements }) => {
     console.log(`Editing content with improvements: ${improvements.join(', ')}`);
 
     // Mock editing process

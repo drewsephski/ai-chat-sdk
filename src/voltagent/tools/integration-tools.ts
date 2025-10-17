@@ -32,7 +32,7 @@ export const enhancedChatTool = createTool({
       const lastMessage = messages[messages.length - 1];
       const userMessage = typeof lastMessage.content === 'string'
         ? lastMessage.content
-        : lastMessage.content?.map((c: any) => c.text || c.image).join(' ');
+        : lastMessage.content?.map((c: { text?: string; image?: string }) => c.text || c.image).join(' ');
 
       // Simple agent selection based on message content
       let selectedAgent = useAgent;

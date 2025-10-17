@@ -2,10 +2,12 @@
  * Thread persistence utilities using localStorage
  */
 
+import { UIMessage } from 'ai';
+
 export interface ThreadData {
   id: string;
   title: string;
-  messages: any[];
+  messages: UIMessage[];
   createdAt: string;
   updatedAt: string;
   isArchived?: boolean;
